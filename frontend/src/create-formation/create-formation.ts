@@ -1,5 +1,5 @@
-import {Component, inject} from '@angular/core';
-import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {Component, inject, viewChild} from '@angular/core';
+import {FormControl, FormGroup, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatDatepickerModule} from '@angular/material/datepicker';
@@ -30,8 +30,8 @@ import {Formation} from '../model/Formation';
 export class CreateFormation {
 
   readonly maxTags = 5;
-
   formationService = inject(FormationService);
+  formDirective = viewChild.required(FormGroupDirective);
 
   titleControl = new FormControl('', [
     Validators.required,
@@ -57,11 +57,11 @@ export class CreateFormation {
   });
 
   form = new FormGroup({
-    title : this.titleControl,
-    description : this.descriptionControl,
-    location : this.locationControl,
-    date : this.dateControl,
-    tags : this.tagsControl,
+    title: this.titleControl,
+    description: this.descriptionControl,
+    location: this.locationControl,
+    date: this.dateControl,
+    tags: this.tagsControl,
   });
 
   addTag(event: MatChipInputEvent) {
@@ -77,7 +77,7 @@ export class CreateFormation {
   }
 
   createFormation() {
-    const newFormation:Formation = {
+    const newFormation: Formation = {
       id: crypto.randomUUID(),
       title: this.titleControl.value || '',
       description: this.descriptionControl.value || '',
@@ -87,6 +87,7 @@ export class CreateFormation {
     }
 
     this.formationService.create(newFormation);
+    this.formDirective().resetForm();
   }
 
 }
