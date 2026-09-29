@@ -1,18 +1,20 @@
 import {Component, input} from '@angular/core';
-import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle, MatCardTitleGroup} from '@angular/material/card';
+import {MatCard, MatCardContent, MatCardFooter, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {DatePipe} from '@angular/common';
 import {Formation} from '../model/Formation';
-import {MatChip} from '@angular/material/chips';
+import {MatChip, MatChipSet} from '@angular/material/chips';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   imports: [
     MatCard,
     MatCardContent,
+    MatCardFooter,
     MatCardHeader,
-    MatCardSubtitle,
     MatCardTitle,
-    MatCardTitleGroup,
     MatChip,
+    MatChipSet,
+    MatIcon,
     DatePipe
   ],
   selector: 'app-formation-card',
