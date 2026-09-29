@@ -2,6 +2,7 @@
   <mat-card-header>
     <mat-card-title-group>
       <mat-card-title>{{ formationInput().title }}</mat-card-title>
+      <mat-card-subtitle>{{ formationInput().location }} · {{ formationInput().date | date: 'dd/MM/yyyy' }}</mat-card-subtitle>
     </mat-card-title-group>
   </mat-card-header>
   <mat-card-content>
