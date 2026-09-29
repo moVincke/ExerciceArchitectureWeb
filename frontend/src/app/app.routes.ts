@@ -1,12 +1,18 @@
 import { Routes } from '@angular/router';
-import { Home } from '../home/home';
-import { FormationCatalog } from '../formation-catalog/formation-catalog';
-import { CreateFormation } from '../create-formation/create-formation';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Home },
-  { path: 'catalogue', component: FormationCatalog },
-  { path: 'formations/create', component: CreateFormation },
+  {
+    path: 'home',
+    loadComponent: () => import('../home/home').then(m => m.Home),
+  },
+  {
+    path: 'catalogue',
+    loadComponent: () => import('../formation-catalog/formation-catalog').then(m => m.FormationCatalog),
+  },
+  {
+    path: 'formations/create',
+    loadComponent: () => import('../create-formation/create-formation').then(m => m.CreateFormation),
+  },
   { path: '**', redirectTo: 'home' },
 ];
