@@ -7,7 +7,6 @@ import {MatChipInputEvent, MatChipsModule} from '@angular/material/chips';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
-import {provideNativeDateAdapter} from '@angular/material/core';
 import {FormationService} from '../formation-service';
 import {Formation} from '../model/Formation';
 
@@ -22,7 +21,6 @@ import {Formation} from '../model/Formation';
     MatButtonModule,
     MatCardModule
   ],
-  providers: [provideNativeDateAdapter()],
   selector: 'app-create-formation',
   styleUrl: './create-formation.css',
   templateUrl: './create-formation.html',
