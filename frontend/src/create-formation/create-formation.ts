@@ -5,6 +5,8 @@ import {MatInputModule} from '@angular/material/input';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatChipInputEvent, MatChipsModule} from '@angular/material/chips';
 import {MatIconModule} from '@angular/material/icon';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
 import {provideNativeDateAdapter} from '@angular/material/core';
 import {FormationService} from '../formation-service';
 import {Formation} from '../model/Formation';
@@ -16,7 +18,9 @@ import {Formation} from '../model/Formation';
     MatInputModule,
     MatDatepickerModule,
     MatChipsModule,
-    MatIconModule
+    MatIconModule,
+    MatButtonModule,
+    MatCardModule
   ],
   providers: [provideNativeDateAdapter()],
   selector: 'app-create-formation',
@@ -34,16 +38,19 @@ export class CreateFormation {
     Validators.maxLength(100)
   ]);
 
+  descriptionControl = new FormControl('', [
+    Validators.required,
+    Validators.maxLength(1000)
+  ]);
+
   locationControl = new FormControl('', [
     Validators.required
   ]);
 
-  // Une date invalide saisie au clavier est signalée par l'erreur "matDatepickerParse"
   dateControl = new FormControl<Date | null>(null, [
     Validators.required
   ]);
 
-  // Validators.maxLength fonctionne aussi sur les tableaux (il vérifie .length)
   tagsControl = new FormControl<string[]>([], {
     nonNullable: true,
     validators: [Validators.maxLength(this.maxTags)]
@@ -51,6 +58,7 @@ export class CreateFormation {
 
   form = new FormGroup({
     title : this.titleControl,
+    description : this.descriptionControl,
     location : this.locationControl,
     date : this.dateControl,
     tags : this.tagsControl,
@@ -72,7 +80,7 @@ export class CreateFormation {
     const newFormation:Formation = {
       id: crypto.randomUUID(),
       title: this.titleControl.value || '',
-      description: 'Description de la formation',
+      description: this.descriptionControl.value || '',
       location: this.locationControl.value || '',
       date: this.dateControl.value!,
       tags: this.tagsControl.value

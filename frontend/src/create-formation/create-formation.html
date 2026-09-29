@@ -1,53 +1,83 @@
-<form [formGroup]="form">
+<mat-card class="form-card" appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Nouvelle formation</mat-card-title>
+    <mat-card-subtitle>Les champs marqués d'un * sont obligatoires</mat-card-subtitle>
+  </mat-card-header>
 
-  <mat-form-field>
-    <mat-label>Titre</mat-label>
-    <input id="title" matInput [formControl]="titleControl">
-  </mat-form-field>
+  <form [formGroup]="form" (ngSubmit)="createFormation()">
+    <mat-card-content class="fields">
 
-  <mat-form-field>
-    <mat-label>Lieu</mat-label>
-    <input id="location" matInput [formControl]="locationControl">
-    @if (locationControl.hasError('required')) {
-      <mat-error>Le lieu est obligatoire</mat-error>
-    }
-  </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Titre</mat-label>
+        <input id="title" matInput [formControl]="titleControl" maxlength="100">
+        <mat-hint align="end">{{ titleControl.value?.length || 0 }} / 100</mat-hint>
+        @if (titleControl.hasError('required')) {
+          <mat-error>Le titre est obligatoire</mat-error>
+        }
+      </mat-form-field>
 
-  <mat-form-field>
-    <mat-label>Date</mat-label>
-    <input id="date" matInput [matDatepicker]="picker" [formControl]="dateControl">
-    <mat-hint>JJ/MM/AAAA</mat-hint>
-    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-datepicker #picker></mat-datepicker>
-    @if (dateControl.hasError('matDatepickerParse')) {
-      <mat-error>La date n'est pas valide</mat-error>
-    } @else if (dateControl.hasError('required')) {
-      <mat-error>La date est obligatoire</mat-error>
-    }
-  </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea id="description" matInput rows="5" [formControl]="descriptionControl" maxlength="1000"></textarea>
+        <mat-hint align="end">{{ descriptionControl.value?.length || 0 }} / 1000</mat-hint>
+        @if (descriptionControl.hasError('required')) {
+          <mat-error>La description est obligatoire</mat-error>
+        }
+      </mat-form-field>
 
-  <mat-form-field>
-    <mat-label>Tags</mat-label>
-    <mat-chip-grid #chipGrid [formControl]="tagsControl">
-      @for (tag of tagsControl.value; track tag) {
-        <mat-chip-row (removed)="removeTag(tag)">
-          {{ tag }}
-          <button matChipRemove [attr.aria-label]="'Retirer ' + tag">
-            <mat-icon>cancel</mat-icon>
-          </button>
-        </mat-chip-row>
-      }
-    </mat-chip-grid>
-    <input id="tags"
-           placeholder="Nouveau tag..."
-           [matChipInputFor]="chipGrid"
-           (matChipInputTokenEnd)="addTag($event)">
-    <mat-hint align="end">{{ tagsControl.value.length }} / {{ maxTags }}</mat-hint>
-    @if (tagsControl.hasError('maxlength')) {
-      <mat-error>Maximum {{ maxTags }} tags</mat-error>
-    }
-  </mat-form-field>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Lieu</mat-label>
+          <mat-icon matIconPrefix>place</mat-icon>
+          <input id="location" matInput [formControl]="locationControl">
+          @if (locationControl.hasError('required')) {
+            <mat-error>Le lieu est obligatoire</mat-error>
+          }
+        </mat-form-field>
 
-  <button type="submit" [disabled]="form.invalid" (click)="createFormation()">Créer</button>
+        <mat-form-field appearance="outline">
+          <mat-label>Date</mat-label>
+          <input id="date" matInput [matDatepicker]="picker" [formControl]="dateControl">
+          <mat-hint>JJ/MM/AAAA</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (dateControl.hasError('matDatepickerParse')) {
+            <mat-error>La date n'est pas valide</mat-error>
+          } @else if (dateControl.hasError('required')) {
+            <mat-error>La date est obligatoire</mat-error>
+          }
+        </mat-form-field>
+      </div>
 
-</form>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tags</mat-label>
+        <mat-chip-grid #chipGrid [formControl]="tagsControl">
+          @for (tag of tagsControl.value; track tag) {
+            <mat-chip-row (removed)="removeTag(tag)">
+              {{ tag }}
+              <button matChipRemove [attr.aria-label]="'Retirer ' + tag">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+          }
+        </mat-chip-grid>
+        <input id="tags"
+               placeholder="Ajouter un tag puis Entrée"
+               [matChipInputFor]="chipGrid"
+               (matChipInputTokenEnd)="addTag($event)">
+        <mat-hint align="end">{{ tagsControl.value.length }} / {{ maxTags }}</mat-hint>
+        @if (tagsControl.hasError('maxlength')) {
+          <mat-error>Maximum {{ maxTags }} tags</mat-error>
+        }
+      </mat-form-field>
+
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-flat-button type="submit" [disabled]="form.invalid">
+        <mat-icon>add</mat-icon>
+        Créer la formation
+      </button>
+    </mat-card-actions>
+  </form>
+</mat-card>
