@@ -1,16 +1,17 @@
 import {Component} from '@angular/core';
-import {MatChipsModule} from '@angular/material/chips';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {FormationCatalog} from '../formation-catalog/formation-catalog';
-import {CreateFormation} from '../create-formation/create-formation';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {Header} from '../layout/header/header';
+import {Footer} from '../layout/footer/footer';
+import {Sidenav} from '../layout/sidenav/sidenav';
+import {Content} from '../layout/content/content';
 
 @Component({
   imports: [
-    MatChipsModule,
-    ReactiveFormsModule,
-    FormsModule,
-    FormationCatalog,
-    CreateFormation
+    MatSidenavModule,
+    Header,
+    Footer,
+    Sidenav,
+    Content
   ],
   selector: 'app-root',
   styleUrl: './app.css',

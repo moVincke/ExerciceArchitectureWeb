@@ -1,2 +1,12 @@
-<app-formation-catalog></app-formation-catalog>
-<app-create-formation></app-create-formation>
+<app-header (menuToggle)="drawer.toggle()"></app-header>
+
+<mat-sidenav-container>
+  <mat-sidenav #drawer mode="side" opened>
+    <app-sidenav></app-sidenav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-content></app-content>
+    <app-footer></app-footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>
