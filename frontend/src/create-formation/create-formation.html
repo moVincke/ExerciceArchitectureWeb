@@ -1,0 +1,10 @@
+<form [formGroup]="form">
+
+  <mat-form-field>
+    <mat-label>Titre</mat-label>
+    <input id="title" matInput [formControl]="titleControl">
+  </mat-form-field>
+
+  <button type="submit" [disabled]="form.invalid" (click)="createFormation()">Créer</button>
+
+</form>
