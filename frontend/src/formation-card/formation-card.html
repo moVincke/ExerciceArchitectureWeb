@@ -1,4 +1,4 @@
-<a class="group block h-full rounded-xl text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+<a class="group block h-full rounded-xl text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700"
    [routerLink]="['/formation', formationInput().id]">
   <mat-card class="flex! h-full flex-col transition duration-150 ease-in-out group-hover:-translate-y-0.5 group-hover:shadow-md! group-focus-visible:-translate-y-0.5 group-focus-visible:shadow-md!"
             appearance="outlined">
@@ -9,11 +9,11 @@
     <mat-card-content class="flex-1 pt-2!">
       <div class="flex flex-wrap gap-4 text-sm font-medium text-gray-600">
         <span class="inline-flex items-center gap-1">
-          <mat-icon class="size-[18px]! text-[18px]! text-blue-600">place</mat-icon>
+          <mat-icon class="size-[18px]! text-[18px]! text-rose-700">place</mat-icon>
           {{ formationInput().location }}
         </span>
         <span class="inline-flex items-center gap-1">
-          <mat-icon class="size-[18px]! text-[18px]! text-blue-600">event</mat-icon>
+          <mat-icon class="size-[18px]! text-[18px]! text-rose-700">event</mat-icon>
           {{ formationInput().date | date: 'dd/MM/yyyy' }}
         </span>
       </div>
