@@ -1,13 +1,13 @@
-<mat-card class="form-card" appearance="outlined">
+<mat-card class="mx-auto max-w-180" appearance="outlined">
   <mat-card-header>
-    <mat-card-title>Nouvelle formation</mat-card-title>
+    <mat-card-title class="text-2xl!">Nouvelle formation</mat-card-title>
     <mat-card-subtitle>Les champs marqués d'un * sont obligatoires</mat-card-subtitle>
   </mat-card-header>
 
   <form [formGroup]="form" (ngSubmit)="createFormation()">
-    <mat-card-content class="fields">
+    <mat-card-content class="flex! flex-col gap-2 pt-6!">
 
-      <mat-form-field appearance="outline" class="full-width">
+      <mat-form-field appearance="outline" class="w-full">
         <mat-label>Titre</mat-label>
         <input id="title" matInput [formControl]="titleControl" maxlength="100">
         <mat-hint align="end">{{ titleControl.value?.length || 0 }} / 100</mat-hint>
@@ -16,7 +16,7 @@
         }
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full-width">
+      <mat-form-field appearance="outline" class="w-full">
         <mat-label>Description</mat-label>
         <textarea id="description" matInput rows="5" [formControl]="descriptionControl" maxlength="1000"></textarea>
         <mat-hint align="end">{{ descriptionControl.value?.length || 0 }} / 1000</mat-hint>
@@ -25,7 +25,8 @@
         }
       </mat-form-field>
 
-      <div class="row">
+      <!-- Lieu et date côte à côte, empilés sur petit écran -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <mat-form-field appearance="outline">
           <mat-label>Lieu</mat-label>
           <mat-icon matIconPrefix>place</mat-icon>
@@ -49,7 +50,7 @@
         </mat-form-field>
       </div>
 
-      <mat-form-field appearance="outline" class="full-width">
+      <mat-form-field appearance="outline" class="w-full">
         <mat-label>Tags</mat-label>
         <mat-chip-grid #chipGrid [formControl]="tagsControl">
           @for (tag of tagsControl.value; track tag) {
@@ -73,7 +74,7 @@
 
     </mat-card-content>
 
-    <mat-card-actions align="end">
+    <mat-card-actions class="px-4! pt-2! pb-4!" align="end">
       <button mat-flat-button type="submit" [disabled]="form.invalid">
         <mat-icon>add</mat-icon>
         Créer la formation
