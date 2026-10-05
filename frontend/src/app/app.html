@@ -2,8 +2,8 @@
   <app-header (menuToggle)="drawer.toggle()"></app-header>
 
   <mat-sidenav-container class="flex-1">
-    <mat-sidenav #drawer class="w-60" mode="side" opened>
-      <app-sidenav></app-sidenav>
+    <mat-sidenav #drawer class="w-60" [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()">
+      <app-sidenav (click)="isMobile() && drawer.close()"></app-sidenav>
     </mat-sidenav>
 
     <mat-sidenav-content class="flex! flex-col">

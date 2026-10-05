@@ -1,4 +1,4 @@
-<div class="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-6 p-6">
+<div class="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4 md:gap-6 md:p-6">
   @for (formation of formations(); track formation.id) {
     <app-formation-card [formationInput]="formation"></app-formation-card>
   }
