@@ -35,6 +35,10 @@ export class FormationService {
     return this.formations.asReadonly();
   }
 
+  getFormation(id: string): Formation | undefined {
+    return this.formations().find(formation => formation.id === id);
+  }
+
   create(formation: Formation) {
     this.formations.update(formations => [...formations, formation]);
   }

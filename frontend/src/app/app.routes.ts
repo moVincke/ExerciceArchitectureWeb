@@ -14,5 +14,9 @@ export const routes: Routes = [
     path: 'formations/create',
     loadComponent: () => import('../create-formation/create-formation').then(m => m.CreateFormation),
   },
+  {
+    path: 'formation/:id',
+    loadComponent: () => import('../formation-detail/formation-detail').then(m => m.FormationDetail),
+  },
   { path: '**', redirectTo: 'home' },
 ];

@@ -4,6 +4,7 @@ import {DatePipe} from '@angular/common';
 import {Formation} from '../model/Formation';
 import {MatChip, MatChipSet} from '@angular/material/chips';
 import {MatIcon} from '@angular/material/icon';
+import {RouterLink} from '@angular/router';
 
 @Component({
   imports: [
@@ -15,7 +16,8 @@ import {MatIcon} from '@angular/material/icon';
     MatChip,
     MatChipSet,
     MatIcon,
-    DatePipe
+    DatePipe,
+    RouterLink
   ],
   selector: 'app-formation-card',
   styleUrl: './formation-card.css',
