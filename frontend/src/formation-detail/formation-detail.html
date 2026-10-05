@@ -1,31 +1,31 @@
-<a mat-button routerLink="/catalogue" class="back">
+<a mat-button routerLink="/catalogue" class="mb-4">
   <mat-icon>arrow_back</mat-icon>
   Retour au catalogue
 </a>
 
 @if (formation(); as formation) {
-  <mat-card class="detail-card" appearance="outlined">
+  <mat-card appearance="outlined">
     <mat-card-header>
       <mat-card-title>{{ formation.title }}</mat-card-title>
     </mat-card-header>
 
-    <mat-card-content class="content">
-      <div class="meta">
-        <span class="meta-item">
-          <mat-icon>place</mat-icon>
+    <mat-card-content class="pt-2!">
+      <div class="flex flex-wrap gap-4">
+        <span class="inline-flex items-center gap-1">
+          <mat-icon class="">place</mat-icon>
           {{ formation.location }}
         </span>
-        <span class="meta-item">
-          <mat-icon>event</mat-icon>
+        <span class="inline-flex items-center gap-1">
+          <mat-icon class="">event</mat-icon>
           {{ formation.date | date: 'fullDate' }}
         </span>
       </div>
 
-      <p class="description">{{ formation.description }}</p>
+      <p class="mt-4 whitespace-pre-line">{{ formation.description }}</p>
     </mat-card-content>
 
     @if (formation.tags.length) {
-      <mat-card-footer class="footer">
+      <mat-card-footer class="px-4 pb-4">
         <mat-chip-set aria-label="Tags">
           @for (tag of formation.tags; track tag) {
             <mat-chip>{{ tag }}</mat-chip>
@@ -35,8 +35,8 @@
     }
   </mat-card>
 } @else {
-  <mat-card class="detail-card" appearance="outlined">
-    <mat-card-content class="not-found">
+  <mat-card appearance="outlined">
+    <mat-card-content class="flex! items-center gap-2">
       <mat-icon>search_off</mat-icon>
       <p>Cette formation n'existe pas.</p>
     </mat-card-content>
