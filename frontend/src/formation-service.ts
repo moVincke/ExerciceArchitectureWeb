@@ -1,4 +1,4 @@
-import {Service, signal} from '@angular/core';
+import {computed, Service, signal} from '@angular/core';
 import {Formation} from './model/Formation';
 
 @Service()
@@ -31,8 +31,14 @@ export class FormationService {
     }
   ]);
 
+  private formationCount = computed(() => this.formations().length);
+
   getFormations() {
     return this.formations.asReadonly();
+  }
+
+  countFormations() {
+    return this.formationCount;
   }
 
   getFormation(id: string): Formation | undefined {
