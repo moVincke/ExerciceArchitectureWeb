@@ -1,5 +1,5 @@
-import {Component, inject, viewChild} from '@angular/core';
-import {FormControl, FormGroup, FormGroupDirective, ReactiveFormsModule, Validators} from '@angular/forms';
+import {Component, inject, signal} from '@angular/core';
+import {form, FormField, FormRoot, maxLength, required, validate} from '@angular/forms/signals';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatDatepickerModule} from '@angular/material/datepicker';
@@ -10,9 +10,25 @@ import {MatCardModule} from '@angular/material/card';
 import {FormationService} from '../formation-service';
 import {Formation} from '../model/Formation';
 
+interface FormationModel {
+  title: string;
+  description: string;
+  location: string;
+  date: Date | null;
+  tags: string[];
+}
+
+const MAX_TAGS = 5;
+const MAX_TAG_LENGTH = 20;
+
+function emptyFormation(): FormationModel {
+  return {title: '', description: '', location: '', date: null, tags: []};
+}
+
 @Component({
   imports: [
-    ReactiveFormsModule,
+    FormField,
+    FormRoot,
     MatFormFieldModule,
     MatInputModule,
     MatDatepickerModule,
@@ -27,65 +43,55 @@ import {Formation} from '../model/Formation';
 })
 export class CreateFormation {
 
-  readonly maxTags = 5;
+  readonly maxTags = MAX_TAGS;
+  readonly maxTagLength = MAX_TAG_LENGTH;
   formationService = inject(FormationService);
-  formDirective = viewChild.required(FormGroupDirective);
 
-  titleControl = new FormControl('', [
-    Validators.required,
-    Validators.maxLength(100)
-  ]);
+  model = signal<FormationModel>(emptyFormation());
 
-  descriptionControl = new FormControl('', [
-    Validators.required,
-    Validators.maxLength(1000)
-  ]);
-
-  locationControl = new FormControl('', [
-    Validators.required
-  ]);
-
-  dateControl = new FormControl<Date | null>(null, [
-    Validators.required
-  ]);
-
-  tagsControl = new FormControl<string[]>([], {
-    nonNullable: true,
-    validators: [Validators.maxLength(this.maxTags)]
-  });
-
-  form = new FormGroup({
-    title: this.titleControl,
-    description: this.descriptionControl,
-    location: this.locationControl,
-    date: this.dateControl,
-    tags: this.tagsControl,
+  form = form(this.model, path => {
+    required(path.title);
+    maxLength(path.title, 100);
+    required(path.description);
+    maxLength(path.description, 1000);
+    required(path.location);
+    required(path.date);
+    maxLength(path.tags, MAX_TAGS);
+    validate(path.tags, ({value}) =>
+      value().some(tag => tag.length > MAX_TAG_LENGTH) ? {kind: 'tagTooLong'} : undefined
+    );
+  }, {
+    submission: {
+      action: async () => this.createFormation()
+    }
   });
 
   addTag(event: MatChipInputEvent) {
     const tag = (event.value || '').trim();
-    if (tag && !this.tagsControl.value.includes(tag)) {
-      this.tagsControl.setValue([...this.tagsControl.value, tag]);
+    const tags = this.form.tags().value();
+    if (tag && !tags.includes(tag)) {
+      this.form.tags().value.set([...tags, tag]);
     }
     event.chipInput.clear();
   }
 
   removeTag(tag: string) {
-    this.tagsControl.setValue(this.tagsControl.value.filter(t => t !== tag));
+    this.form.tags().value.update(tags => tags.filter(t => t !== tag));
   }
 
-  createFormation() {
+  private createFormation() {
+    const {title, description, location, date, tags} = this.model();
     const newFormation: Formation = {
       id: crypto.randomUUID(),
-      title: this.titleControl.value || '',
-      description: this.descriptionControl.value || '',
-      location: this.locationControl.value || '',
-      date: this.dateControl.value!,
-      tags: this.tagsControl.value
+      title,
+      description,
+      location,
+      date: date!,
+      tags
     }
 
     this.formationService.create(newFormation);
-    this.formDirective().resetForm();
+    this.form().reset(emptyFormation());
   }
 
 }

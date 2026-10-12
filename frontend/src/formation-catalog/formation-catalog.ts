@@ -1,5 +1,5 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import {form, FormField} from '@angular/forms/signals';
 import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
@@ -8,7 +8,7 @@ import {FormationCard} from '../formation-card/formation-card';
 import {FormationService} from '../formation-service';
 
 @Component({
-  imports: [FormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatIconModule, FormationCard],
+  imports: [FormField, MatCardModule, MatFormFieldModule, MatInputModule, MatIconModule, FormationCard],
   selector: 'app-formation-catalog',
   styleUrl: './formation-catalog.css',
   templateUrl: './formation-catalog.html',
@@ -20,6 +20,7 @@ export class FormationCatalog {
   formations = this.formationService.getFormations();
 
   titleFilter = signal('');
+  titleFilterField = form(this.titleFilter);
 
   filteredFormations = computed(() => {
     const filter = this.titleFilter().trim().toLowerCase();

@@ -2,7 +2,7 @@
   <mat-form-field appearance="outline" class="w-full md:max-w-100">
     <mat-label>Rechercher par titre</mat-label>
     <mat-icon matPrefix>search</mat-icon>
-    <input matInput [(ngModel)]="titleFilter">
+    <input matInput [formField]="titleFilterField">
   </mat-form-field>
 </div>
 
