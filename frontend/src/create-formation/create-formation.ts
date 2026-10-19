@@ -8,7 +8,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {FormationService} from '../formation-service';
-import {Formation} from '../model/Formation';
+import {NewFormationCommand} from '../model/Formation';
 
 interface FormationModel {
   title: string;
@@ -81,7 +81,7 @@ export class CreateFormation {
 
   private createFormation() {
     const {title, description, location, date, tags} = this.model();
-    const newFormation: Formation = {
+    const command: NewFormationCommand = {
       id: crypto.randomUUID(),
       title,
       description,
@@ -90,8 +90,8 @@ export class CreateFormation {
       tags
     }
 
-    this.formationService.create(newFormation);
-    this.form().reset(emptyFormation());
+    this.formationService.create(command)
+      .subscribe(() => this.form().reset(emptyFormation()));
   }
 
 }

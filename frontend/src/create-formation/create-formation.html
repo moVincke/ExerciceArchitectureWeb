@@ -75,7 +75,7 @@
     </mat-card-content>
 
     <mat-card-actions class="px-4! pt-2! pb-4!" align="end">
-      <button class="w-full sm:w-auto" mat-flat-button type="submit" [disabled]="form().invalid()">
+      <button class="w-full sm:w-auto" mat-flat-button type="submit" [disabled]="form().invalid() || form().submitting()">
         <mat-icon>add</mat-icon>
         Créer la formation
       </button>

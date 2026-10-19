@@ -1,6 +1,7 @@
 import {computed, inject, Service, signal} from '@angular/core';
+import {map, Observable, switchMap} from 'rxjs';
 import {FormationApiService} from './formation-api-service';
-import {Formation} from './model/Formation';
+import {Formation, NewFormationCommand} from './model/Formation';
 
 @Service()
 export class FormationService {
@@ -12,8 +13,7 @@ export class FormationService {
   private formationCount = computed(() => this.formations().length);
 
   constructor() {
-    this.formationApiService.getFormations()
-      .subscribe(formations => this.formations.set(formations));
+    this.loadFormations().subscribe();
   }
 
   getFormations() {
@@ -28,8 +28,16 @@ export class FormationService {
     return this.formations().find(formation => formation.id === id);
   }
 
-  create(formation: Formation) {
-    this.formations.update(formations => [...formations, formation]);
+  create(command: NewFormationCommand): Observable<void> {
+    return this.formationApiService.createFormation(command).pipe(
+      switchMap(() => this.loadFormations())
+    );
+  }
+
+  private loadFormations(): Observable<void> {
+    return this.formationApiService.getFormations().pipe(
+      map(formations => this.formations.set(formations))
+    );
   }
 
 }
