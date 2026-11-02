@@ -1,5 +1,6 @@
 package be.ephec.pdw.formcat.formation;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+@Tag(name = "Formations")
 @RestController
 @RequestMapping("/api/formations")
 public class FormationController {
@@ -53,7 +55,7 @@ public class FormationController {
 
 	@PostMapping(consumes = "application/json")
 	@ResponseStatus(HttpStatus.CREATED)
-	public void createFormation(@RequestBody NewFormationCommand command) {
+	public void createFormation(@RequestBody NewFormationCommandDto command) {
 		formations.add(new FormationDto(
 				command.id(),
 				command.title(),
