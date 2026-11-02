@@ -2,11 +2,13 @@ package be.ephec.pdw.formcat.formation;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -39,6 +41,14 @@ public class FormationController {
 	@GetMapping(produces = "application/json")
 	public List<FormationDto> getFormations() {
 		return formations;
+	}
+
+	@GetMapping(path = "/{id}", produces = "application/json")
+	public FormationDto getFormation(@PathVariable UUID id) {
+		return formations.stream()
+				.filter(formation -> formation.id().equals(id))
+				.findFirst()
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Formation not found: " + id));
 	}
 
 	@PostMapping(consumes = "application/json")

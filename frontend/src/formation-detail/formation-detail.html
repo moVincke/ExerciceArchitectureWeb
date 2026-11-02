@@ -3,7 +3,14 @@
   Retour au catalogue
 </a>
 
-@if (formation(); as formation) {
+@if (formation.error()) {
+  <mat-card appearance="outlined">
+    <mat-card-content class="flex! items-center gap-2">
+      <mat-icon>search_off</mat-icon>
+      <p>Cette formation n'existe pas.</p>
+    </mat-card-content>
+  </mat-card>
+} @else if (formation.value(); as formation) {
   <mat-card appearance="outlined">
     <mat-card-header>
       <mat-card-title>{{ formation.title }}</mat-card-title>
@@ -33,12 +40,5 @@
         </mat-chip-set>
       </mat-card-footer>
     }
-  </mat-card>
-} @else {
-  <mat-card appearance="outlined">
-    <mat-card-content class="flex! items-center gap-2">
-      <mat-icon>search_off</mat-icon>
-      <p>Cette formation n'existe pas.</p>
-    </mat-card-content>
   </mat-card>
 }

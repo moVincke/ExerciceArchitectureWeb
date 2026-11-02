@@ -1,4 +1,4 @@
-import {Component, computed, inject, input} from '@angular/core';
+import {Component, inject, input} from '@angular/core';
 import {DatePipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {MatCardModule} from '@angular/material/card';
@@ -27,6 +27,6 @@ export class FormationDetail {
   // Alimenté par le paramètre de route :id (withComponentInputBinding)
   id = input.required<string>();
 
-  formation = computed(() => this.formationService.getFormation(this.id()));
+  formation = this.formationService.getFormation(this.id);
 
 }

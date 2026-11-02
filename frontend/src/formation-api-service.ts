@@ -31,6 +31,12 @@ export class FormationApiService {
     );
   }
 
+  getFormation(id: string): Observable<Formation> {
+    return this.http.get<FormationResponse>(`${this.baseUrl}/${id}`).pipe(
+      map(toFormation)
+    );
+  }
+
   createFormation(command: NewFormationCommand): Observable<void> {
     const request: NewFormationRequest = {...command, date: toLocalDateString(command.date)};
     return this.http.post<void>(this.baseUrl, request);

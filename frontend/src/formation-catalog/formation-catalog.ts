@@ -24,7 +24,8 @@ export class FormationCatalog {
 
   filteredFormations = computed(() => {
     const filter = this.titleFilter().trim().toLowerCase();
-    return this.formations().filter(formation => formation.title.toLowerCase().includes(filter));
+    const formations = this.formations.hasValue() ? this.formations.value() : [];
+    return formations.filter(formation => formation.title.toLowerCase().includes(filter));
   });
 
 }
