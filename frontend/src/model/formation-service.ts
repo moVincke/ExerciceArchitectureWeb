@@ -1,8 +1,8 @@
 import {computed, inject, Service, Signal} from '@angular/core';
 import {rxResource} from '@angular/core/rxjs-interop';
 import {map, Observable, tap} from 'rxjs';
-import {FormationDto, FormationsService} from './api';
-import {Formation, NewFormationCommand} from './model/Formation';
+import {FormationDto, FormationsService} from '../api';
+import {Formation, NewFormationCommand} from './Formation';
 
 function toFormation(formation: FormationDto): Formation {
   return {...formation, date: new Date(formation.date)};

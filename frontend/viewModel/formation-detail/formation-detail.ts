@@ -5,7 +5,7 @@ import {MatCardModule} from '@angular/material/card';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
-import {FormationService} from '../formation-service';
+import {FormationService} from '../../src/model/formation-service';
 
 @Component({
   imports: [

@@ -7,8 +7,8 @@ import {MatChipInputEvent, MatChipsModule} from '@angular/material/chips';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
-import {FormationService} from '../formation-service';
-import {NewFormationCommand} from '../model/Formation';
+import {FormationService} from '../../src/model/formation-service';
+import {NewFormationCommand} from '../../src/model/Formation';
 
 interface FormationModel {
   title: string;

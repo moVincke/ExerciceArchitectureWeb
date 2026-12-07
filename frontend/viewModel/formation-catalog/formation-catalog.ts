@@ -4,8 +4,8 @@ import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatIconModule} from '@angular/material/icon';
-import {FormationCard} from '../formation-card/formation-card';
-import {FormationService} from '../formation-service';
+import {FormationCard} from '../../View/formation-card/formation-card';
+import {FormationService} from '../../src/model/formation-service';
 
 @Component({
   imports: [FormField, MatCardModule, MatFormFieldModule, MatInputModule, MatIconModule, FormationCard],

@@ -1,7 +1,7 @@
 import {Component, input} from '@angular/core';
 import {MatCard, MatCardContent, MatCardFooter, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {DatePipe} from '@angular/common';
-import {Formation} from '../model/Formation';
+import {Formation} from '../../src/model/Formation';
 import {MatChip, MatChipSet} from '@angular/material/chips';
 import {MatIcon} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
